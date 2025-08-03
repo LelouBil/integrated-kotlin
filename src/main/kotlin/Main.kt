@@ -1,16 +1,59 @@
 package net.leloubil
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-fun main() {
-    val name = "Kotlin"
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    println("Hello, " + name + "!")
 
-    for (i in 1..5) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        println("i = $i")
-    }
+inline fun <reified T : IType> IntegrationScope.elementXEquals():
+        VariableCard<Operator3<List<T>, Integer, T, Boolean>> {
+    val pipe: Operator2<
+            Operator<Integer, T>,
+            Operator2<T, T, Boolean>,
+            Operator2<Integer, T, Boolean>
+            > = pipe()
+    val specPipe: VariableCard<
+            Operator2<
+                    Operator<Integer, T>,
+                    Operator2<T, T, Boolean>,
+                    Operator2<Integer, T, Boolean>
+                    >
+            > = pipe.card()
+
+    val autre:
+            VariableCard<
+                    Operator4<
+                            List<T>, Operator2<T, T, Boolean>, Integer, T,
+                            Boolean
+                            >
+                    > = pipe(
+        get<T>().card(),
+        specPipe
+    )
+
+
+    val left: VariableCard<
+            Operator4<
+                    Operator2<T, T, Boolean>, List<T>, Integer, T,
+                    Boolean
+                    >
+            > = flip(
+        autre
+    )
+
+    return apply<_, _>(
+            left,
+            equals<T>().card()
+        )
 }
+
+
+fun main() = integrate {
+
+
+    val resultCard = apply2(
+        elementXEquals<Integer>(),
+        List(Integer(3), Integer(4)).card(),
+        Integer(0).card<Integer>()
+    )
+
+    val result = materialize(apply(resultCard, Integer(3).card()))
+
+}
+
